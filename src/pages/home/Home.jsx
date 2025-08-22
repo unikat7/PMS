@@ -1,21 +1,35 @@
 import React from 'react'
 import './Home.css'
 import Navbar from '../../components/Navbar/Navbar'
-
+import axios from 'axios'
+import { useEffect,useState } from 'react'
 const Home = () => {
+  const[products,setProducts]=useState([])
+  const fetchProducts=async()=>{
+    const response=await axios.get("https://68a88af9a7e3ec06c2fc3730.mockapi.io/products")
+    setProducts(response.data)
+  }
+  useEffect(()=>{
+    fetchProducts()
+  },[])
   return (
     <>
-    <Navbar></Navbar>
-     <div className="card">
-    <img src="https://via.placeholder.com/320x200" alt="Product Image"/>
+    <Navbar/>
+    {
+      products.map((product)=>{
+        return(
+     <div key={product.id} className="card">
+    <img src={product.productImage} alt="Product Image"/>
     <div className="card-content">
-      <h2>Product Name</h2>
+      <h2>{product.productName}</h2>
       <p>
-        This is a short product description that highlights the key features and 
-        benefits of the item. Stylish, affordable, and perfect for everyday use.
+        {product.productDescription}
       </p>
     </div>
   </div>
+        )
+       })
+    }
   </>
   )
 }
