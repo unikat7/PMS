@@ -4,6 +4,7 @@ import viteLogo from '/vite.svg'
 import './App.css'
 import {BrowserRouter,Routes,Route} from 'react-router-dom'
 import Home from './pages/home/Home'
+import AddProduct from './pages/AddProduct/AddProduct'
 
 function App() {
   return(
@@ -11,6 +12,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home></Home>}></Route>
+        <Route path="/addproduct" element={<AddProduct></AddProduct>}></Route>
       </Routes>
     </BrowserRouter>
     </>

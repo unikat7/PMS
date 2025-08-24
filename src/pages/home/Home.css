@@ -1,4 +1,8 @@
-
+.card-container{
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
 
     .card {
       background: #fff;
@@ -7,6 +11,8 @@
       width: 320px;
       overflow: hidden;
       transition: transform 0.2s ease;
+      margin-bottom: 20px;
+      margin-top: 10px;
     }
 
     .card:hover {

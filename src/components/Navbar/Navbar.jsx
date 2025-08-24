@@ -1,21 +1,25 @@
 import React from 'react'
 import './navbar.css'
+import {Link, useNavigate} from 'react-router-dom'
 const Navbar = () => {
+  const navigate=useNavigate()
   return (
      <div className="navbar">
     <div className="logo">MyLogo</div>
     <ul className="nav-links">
       <li><a href="#">Home</a></li>
-      <li><a href="#">About</a></li>
-      <li><a href="#">Services</a></li>
-      <li><a href="#">Contact</a></li>
+{/*  
+      <Link to="/addproduct">Addproduct</Link> */}
+      <button onClick={()=>{
+        navigate("/addproduct")
+      }}>Add Product</button>
+    
     </ul>
-    <div className="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')">
       <span></span>
       <span></span>
       <span></span>
     </div>
-  </div>
+ 
   )
 }
 
